@@ -7,7 +7,7 @@ import frida
 
 DIRECT_MAC = '192.168.2.1'
 DIRECT_PC = '192.168.2.100'
-SHORTCUT = r'C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Parsec\Parsec.lnk'
+PARSEC_EXE = r'C:\Program Files\Parsec\parsecd.exe'
 
 HOOK = r"""
 const mac = '192.168.2.1', pc = [192,168,2,100], adapterIndex = ADAPTER_INDEX;
@@ -163,7 +163,7 @@ def main():
     print('Keep this window open. Closing it stops the helper.')
     enable_debug_privilege()
     print('Opening Parsec...')
-    os.startfile(SHORTCUT)
+    subprocess.Popen([PARSEC_EXE, 'app_silent=1'])
     session = video = None
     while True:
         try:

@@ -1,4 +1,8 @@
 @echo off
+if /I not "%~1"=="--minimized" (
+  start "Parsec Direct Helper" /min cmd.exe /c ""%~f0" --minimized"
+  exit /b
+)
 title Parsec Direct Helper
 py -3.11 -c "import sys; sys.path.insert(0, r'%~dp0.'); import frida; assert frida.__version__ == '17.26.2'" >nul 2>&1
 if errorlevel 1 (
